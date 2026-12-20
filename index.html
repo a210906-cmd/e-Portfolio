@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A210906_NurAsyiqin_DrNorizal_Project2 | e-Portfolio</title>
+  <style>
+    :root {
+      --primary: #1b5e20;
+      --primary-light: #e8f5e9;
+      --accent: #2e7d32;
+      --bg: #f6f8f5;
+      --card: #ffffff;
+      --text: #1f2933;
+      --muted: #52606d;
+      --border: #d9e2dc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+    }
+    header h1 { font-size: 1.9rem; margin-bottom: 0.4rem; }
+    header p { opacity: 0.92; font-size: 1rem; }
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      transition: background 0.2s;
+    }
+    nav a:hover { background: var(--primary-light); }
+    main {
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 0 1.25rem 3rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.35rem;
+      margin-bottom: 0.9rem;
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 0.4rem;
+    }
+    h3 { color: var(--accent); margin: 0.4rem 0 0.3rem; font-size: 1.05rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .card-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      background: #fbfdfb;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 */
+      height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #e9ecea;
+      margin-top: 0.35rem;
+    }
+    .video-wrap iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 0.4rem;
+      margin-right: 0.4rem;
+      padding: 0.45rem 0.9rem;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      width: fit-content;
+    }
+    .btn.secondary {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+    .tag {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    ul { padding-left: 1.25rem; }
+    li { margin-bottom: 0.35rem; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 1.5rem 1rem 2.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Nur Asyiqin Binti Amiroi — Mobile Programming e-Portfolio</h1>
+    <p>A210906_ASYIQIN_DR.NORIZAL_PROJECT2 · TM2213 Mobile Programming</p>
+  </header>
+
+  <nav>
+    <a href="#profile">Profile</a>
+    <a href="#labs">Labs (1–5)</a>
+    <a href="#projects">Projects</a>
+    <a href="#reflection">Reflection</a>
+    <a href="#skills">Skills</a>
+    <a href="#resources">Resources</a>
+    <a href="#links">GitHub Links</a>
+  </nav>
+
+  <main>
+    <!-- 1. STUDENT PROFILE -->
+    <section id="profile">
+      <h2>1. Student Profile</h2>
+      <p><strong>Name:</strong> Nur Asyiqin Binti Amiroi</p>
+      <p><strong>Matric No.:</strong> A210906</p>
+      <p><strong>Programme:</strong> Computer Science (Universiti Kebangsaan Malaysia)</p>
+      <p><strong>Instructor:</strong> Dr. Norizal</p>
+      <p><strong>Short Introduction:</strong> I am an undergraduate Computer Science student learning to build practical, modern Android applications using Kotlin and Jetpack Compose.</p>
+      <p><strong>Learning Goals:</strong> To master Android UI design, navigation, offline/cloud databases, REST API integration, and hardware sensors.</p>
+      <p><strong>Chosen SDG:</strong> SDG 12 (Responsible Consumption and Production) — <em>"Making everyday recycling easier, trackable, and community-driven through EarthlyGo."</em></p>
+    </section>
+
+    <!-- 2. LAB SUBMISSIONS -->
+    <section id="labs">
+      <h2>2. Lab Submissions (Lab 1 – Lab 5)</h2>
+      <div class="grid">
+        <div class="card-item">
+          <h3>Lab 1: UI Design</h3>
+          <p>Built basic Jetpack Compose layouts and reusable UI components.</p>
+          <p><em>Reflection:</em> Learned how Column, Row, and Modifiers control spacing and alignment.</p>
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/5krTxC-MCA8" title="Lab 1 UI" allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <div class="card-item">
+          <h3>Lab 2: Interaction</h3>
+          <p>Added interactive forms, buttons, and state management.</p>
+          <p><em>Reflection:</em> Understood how <code>remember</code> and state updates trigger recomposition.</p>
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/srQUH9g3nbA" title="Lab 2 Interaction" allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <div class="card-item">
+          <h3>Lab 3: Material Design</h3>
+          <p>Applied Material 3 themes, typography, colors, and cards.</p>
+          <p><em>Reflection:</em> Learned how consistent color schemes improve readability and UX.</p>
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/nE4cIYXFoU0" title="Lab 3 Material Design" allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <div class="card-item">
+          <h3>Lab 4: Navigation</h3>
+          <p>Implemented multi-screen navigation using NavHost and bottom bar.</p>
+          <p><em>Reflection:</em> Learned how to pass route arguments cleanly between screens.</p>
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/EeK9KErvzOU" title="Lab 4 Navigation" allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <div class="card-item">
+          <h3>Lab 5: Room Database</h3>
+          <p>Persisted user records locally using Room, DAO, and Repository.</p>
+          <p><em>Reflection:</em> Understood how Flow and StateFlow keep the UI synced with local data.</p>
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/J9Q8QCW9BXg" title="Lab 5 Room" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROJECT SUBMISSIONS -->
+    <section id="projects">
+      <h2>3. Project Submissions</h2>
+      <div class="grid">
+        <div class="card-item">
+          <h3>Project 1: EarthlyGo (Core App)</h3>
+          <p><strong>Problem:</strong> People want to recycle more consistently but lack a simple way to track progress.</p>
+          <p><strong>Scope:</strong> Lab 4 navigation + 5 working screens (Home, Recycle, Progress, History, Detail) with ViewModel state.</p>
+          <p><strong>Lessons Learned:</strong> Keeping state centralized in a ViewModel prevents UI bugs across screens.</p>
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/j-pOfmn_G5Y" title="Project 1" allowfullscreen></iframe>
+          </div>
+          <a class="btn secondary" href="GANTI_LINK_GITHUB_PROJECT1" target="_blank">GitHub Repo</a>
+        </div>
+
+        <div class="card-item">
+          <h3>Project 2: EarthlyGo (Connected App)</h3>
+          <p><strong>Problem:</strong> Manual recycling logs can be tedious and isolated from community efforts.</p>
+          <p><strong>Scope:</strong> 7 screens adding <strong>Scan</strong> (ML Kit camera sensor + Open Food Facts API via Retrofit) and <strong>Community</strong> (Firebase Firestore), plus local Room storage.</p>
+          <p><strong>Lessons Learned:</strong> Handling real-world API edge cases (such as barcodes not found in Open Food Facts) and debugging ViewModel syntax taught me how data flows cleanly from sensor to cloud.</p>
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/VIDEO_ID_PROJECT2" title="Project 2 VSR" allowfullscreen></iframe>
+          </div>
+          <a class="btn secondary" href="https://github.com/a210906-cmd/A210906_ASYIQIN_DR.NORIZAL_PROJECT2" target="_blank">GitHub Repo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. REFLECTION & LEARNING JOURNEY -->
+    <section id="reflection">
+      <h2>4. Reflection &amp; Learning Journey</h2>
+      <p>Starting from simple static layouts in Lab 1, building EarthlyGo up to Project 2 helped me connect UI, state management, local storage (Room), live internet data (Retrofit + Open Food Facts), hardware sensors (ML Kit barcode scanner), and cloud sync (Firebase Firestore) in one working app.</p>
+      <p>My biggest challenges were fixing ViewModel scope/import errors and understanding why some local Malaysian barcodes returned <em>"Product not found"</em> from Open Food Facts. Testing with international barcodes like Nutella (<code>3017620422003</code>) and verifying Firestore documents in <code>community_items</code> gave me confidence in end-to-end debugging.</p>
+      <p>In terms of SDG impact, EarthlyGo encourages users to log, measure, and share recycling habits, turning small daily actions into visible community progress.</p>
+    </section>
+
+    <!-- 5. SKILLS & TECH STACK -->
+    <section id="skills">
+      <h2>5. Skills &amp; Tech Stack</h2>
+      <div class="tags">
+        <span class="tag">Kotlin</span>
+        <span class="tag">Jetpack Compose</span>
+        <span class="tag">Material 3</span>
+        <span class="tag">Navigation Compose</span>
+        <span class="tag">MVVM &amp; StateFlow</span>
+        <span class="tag">Room Database</span>
+        <span class="tag">Firebase Firestore</span>
+        <span class="tag">Retrofit &amp; OkHttp</span>
+        <span class="tag">ML Kit Barcode Scanner</span>
+        <span class="tag">Git &amp; GitHub</span>
+      </div>
+    </section>
+
+    <!-- 6. RESOURCES & REFERENCES -->
+    <section id="resources">
+      <h2>6. Resources &amp; References</h2>
+      <ul>
+        <li><a href="https://world.openfoodfacts.org/" target="_blank">Open Food Facts API</a> – Public REST API for product barcode lookup.</li>
+        <li><a href="https://developers.google.com/ml-kit/vision/barcode-scanning" target="_blank">Google ML Kit Code Scanner</a> – Camera sensor barcode scanning.</li>
+        <li><a href="https://firebase.google.com/docs/firestore" target="_blank">Firebase Cloud Firestore Documentation</a> – Cloud data sync for Community Board.</li>
+        <li><a href="https://developer.android.com/compose" target="_blank">Android Jetpack Compose Documentation</a> – UI &amp; Material 3 guidelines.</li>
+        <li><strong>AI Assistance Acknowledgement:</strong> Used AI assistance for debugging Kotlin syntax/ViewModel errors, simplifying API packaging display, and structuring this e-Portfolio template.</li>
+      </ul>
+    </section>
+
+    <!-- 7. LAB & PROJECT LINKS -->
+    <section id="links">
+      <h2>7. Lab &amp; Project GitHub Links</h2>
+      <ul>
+        <li><a href="https://github.com/a210906-cmd/A210906_ASYIQIN_DR.NORIZAL_PROJECT2" target="_blank">Project 2 GitHub Repository (EarthlyGo)</a></li>
+        <li><a href="GANTI_LINK_FOLDER_OR_GITHUB_LABS" target="_blank">Lab 1–5 &amp; Project 1 Folder / Repository</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Nur Asyiqin Binti Amiroi (A210906) · TM2213 Mobile Application Programming e-Portfolio</p>
+  </footer>
+
+</body>
+</html>
