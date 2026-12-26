@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A210906_NurAsyiqin_DrNorizal_Project2 | e-Portfolio</title>
+  <meta name="description" content="TTTM2213 Mobile Application Programming e-Portfolio: Labs 1-5, Project 1 and Project 2 (EarthlyGo, SDG 12)." />
+  <title>A210906_NURASYIQIN | e-Portfolio</title>
   <style>
     :root {
       --primary: #1b5e20;
@@ -16,12 +17,14 @@
       --border: #d9e2dc;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
     }
+    a:focus-visible, .btn:focus-visible { outline: 3px solid #f9a825; outline-offset: 2px; }
     header {
       background: var(--primary);
       color: #fff;
@@ -39,8 +42,8 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 0.75rem;
-      padding: 0.75rem 1rem;
+      gap: 0.5rem;
+      padding: 0.6rem 1rem;
     }
     nav a {
       text-decoration: none;
@@ -49,11 +52,10 @@
       font-size: 0.9rem;
       padding: 0.35rem 0.7rem;
       border-radius: 999px;
-      transition: background 0.2s;
     }
     nav a:hover { background: var(--primary-light); }
     main {
-      max-width: 960px;
+      max-width: 1000px;
       margin: 2rem auto;
       padding: 0 1.25rem 3rem;
       display: grid;
@@ -64,7 +66,6 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 1.5rem;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
     }
     h2 {
       color: var(--primary);
@@ -74,11 +75,9 @@
       padding-bottom: 0.4rem;
     }
     h3 { color: var(--accent); margin: 0.4rem 0 0.3rem; font-size: 1.05rem; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1rem;
-    }
+    p { margin-bottom: 0.5rem; max-width: 75ch; }
+    code { background: var(--primary-light); padding: 0 0.3rem; border-radius: 4px; font-size: 0.9em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
     .card-item {
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -88,72 +87,50 @@
       flex-direction: column;
       gap: 0.5rem;
     }
+    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.6rem; }
+    figure { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #fff; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.78rem; color: var(--muted); padding: 0.35rem 0.5rem; }
+    figure.missing { border-style: dashed; }
+    figure.missing::before {
+      content: "Screenshot pending";
+      display: flex; align-items: center; justify-content: center;
+      min-height: 110px; color: var(--muted); font-size: 0.8rem; background: var(--bg);
+    }
     .video-wrap {
-      position: relative;
-      width: 100%;
-      padding-bottom: 56.25%; /* 16:9 */
-      height: 0;
-      overflow: hidden;
-      border-radius: 8px;
-      background: #e9ecea;
-      margin-top: 0.35rem;
+      position: relative; width: 100%; padding-bottom: 56.25%; height: 0;
+      overflow: hidden; border-radius: 8px; background: #e9ecea; margin-top: 0.35rem;
     }
-    .video-wrap iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
+    .video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
     .btn {
-      display: inline-block;
-      margin-top: 0.4rem;
-      margin-right: 0.4rem;
-      padding: 0.45rem 0.9rem;
-      background: var(--primary);
-      color: #fff;
-      text-decoration: none;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      width: fit-content;
+      display: inline-block; margin-top: 0.4rem; margin-right: 0.4rem; padding: 0.45rem 0.9rem;
+      background: var(--primary); color: #fff; text-decoration: none; border-radius: 6px;
+      font-size: 0.88rem; font-weight: 500;
     }
-    .btn.secondary {
-      background: var(--primary-light);
-      color: var(--primary);
-      border: 1px solid var(--border);
-    }
+    .btn.secondary { background: var(--primary-light); color: var(--primary); border: 1px solid var(--border); }
     .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
-    .tag {
-      background: var(--primary-light);
-      color: var(--primary);
-      padding: 0.25rem 0.7rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 500;
-    }
+    .tag { background: var(--primary-light); color: var(--primary); padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.85rem; font-weight: 500; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.92rem; min-width: 560px; }
+    th, td { text-align: left; padding: 0.55rem 0.7rem; border: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--primary-light); color: var(--primary); }
     ul { padding-left: 1.25rem; }
     li { margin-bottom: 0.35rem; }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      padding: 1.5rem 1rem 2.5rem;
-    }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1.5rem 1rem 2.5rem; }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>Nur Asyiqin Binti Amiroi — Mobile Programming e-Portfolio</h1>
-    <p>A210906_ASYIQIN_DR.NORIZAL_PROJECT2 · TM2213 Mobile Programming</p>
+    <h1>Nur Asyiqin Binti Amiroi: Mobile Programming e-Portfolio</h1>
+    <p>A210906_NurAsyiqin · TM2213 Mobile Application Programming</p>
   </header>
 
-  <nav>
+  <nav aria-label="Sections">
     <a href="#profile">Profile</a>
-    <a href="#labs">Labs (1–5)</a>
-    <a href="#projects">Projects</a>
+    <a href="#labs">Labs 1-5</a>
+    <a href="#project1">Project 1</a>
+    <a href="#project2">Project 2</a>
     <a href="#reflection">Reflection</a>
     <a href="#skills">Skills</a>
     <a href="#resources">Resources</a>
@@ -161,140 +138,195 @@
   </nav>
 
   <main>
-    <!-- 1. STUDENT PROFILE -->
     <section id="profile">
       <h2>1. Student Profile</h2>
       <p><strong>Name:</strong> Nur Asyiqin Binti Amiroi</p>
       <p><strong>Matric No.:</strong> A210906</p>
-      <p><strong>Programme:</strong> Computer Science (Universiti Kebangsaan Malaysia)</p>
+      <p><strong>Programme:</strong> Computer Science, Faculty of Information Science and Technology</p>
       <p><strong>Instructor:</strong> Dr. Norizal</p>
-      <p><strong>Short Introduction:</strong> I am an undergraduate Computer Science student learning to build practical, modern Android applications using Kotlin and Jetpack Compose.</p>
-      <p><strong>Learning Goals:</strong> To master Android UI design, navigation, offline/cloud databases, REST API integration, and hardware sensors.</p>
-      <p><strong>Chosen SDG:</strong> SDG 12 (Responsible Consumption and Production) — <em>"Making everyday recycling easier, trackable, and community-driven through EarthlyGo."</em></p>
+      <p><strong>Short introduction:</strong> I am an undergraduate Computer Science student learning to build practical, modern Android applications using Kotlin and Jetpack Compose.</p>
+      <p><strong>Learning goals:</strong> To master Android UI design, navigation, local and cloud databases, REST API integration, and hardware sensors.</p>
+      <p><strong>Chosen SDG:</strong> SDG 12, Responsible Consumption and Production. <em>"Making everyday recycling easier, trackable, and community-driven through EarthlyGo."</em></p>
     </section>
 
-    <!-- 2. LAB SUBMISSIONS -->
     <section id="labs">
-      <h2>2. Lab Submissions (Lab 1 – Lab 5)</h2>
+      <h2>2. Lab Submissions (Lab 1 to Lab 5)</h2>
       <div class="grid">
-        <div class="card-item">
+        <article class="card-item" id="lab1">
           <h3>Lab 1: UI Design</h3>
           <p>Built basic Jetpack Compose layouts and reusable UI components.</p>
-          <p><em>Reflection:</em> Learned how Column, Row, and Modifiers control spacing and alignment.</p>
+          <p><em>Reflection:</em> Learned how Column, Row, and Modifiers control spacing and alignment. This became the base for every EarthlyGo screen.</p>
+          <div class="shots">
+<figure><img class="shot" src="images/lab1-1.png" alt="Lab 1, screenshot 1: Compose layout" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Lab 1, screenshot 1: Compose layout</figcaption></figure>
+<figure><img class="shot" src="images/lab1-2.png" alt="Lab 1, screenshot 2: reusable components" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Lab 1, screenshot 2: reusable components</figcaption></figure>
+</div>
           <div class="video-wrap">
-            <iframe src="https://www.youtube.com/embed/5krTxC-MCA8" title="Lab 1 UI" allowfullscreen></iframe>
+            <iframe src="https://www.youtube.com/embed/5krTxC-MCA8" title="Lab 1: UI Design" allowfullscreen></iframe>
           </div>
-        </div>
-
-        <div class="card-item">
+        </article>
+        <article class="card-item" id="lab2">
           <h3>Lab 2: Interaction</h3>
           <p>Added interactive forms, buttons, and state management.</p>
-          <p><em>Reflection:</em> Understood how <code>remember</code> and state updates trigger recomposition.</p>
+          <p><em>Reflection:</em> Understood how <code>remember</code> and state updates trigger recomposition. I reused this idea in the Recycle form of EarthlyGo.</p>
+          <div class="shots">
+<figure><img class="shot" src="images/lab2-1.png" alt="Lab 2, screenshot 1: interactive form" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Lab 2, screenshot 1: interactive form</figcaption></figure>
+<figure><img class="shot" src="images/lab2-2.png" alt="Lab 2, screenshot 2: state updating on click" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Lab 2, screenshot 2: state updating on click</figcaption></figure>
+</div>
           <div class="video-wrap">
-            <iframe src="https://www.youtube.com/embed/srQUH9g3nbA" title="Lab 2 Interaction" allowfullscreen></iframe>
+            <iframe src="https://www.youtube.com/embed/srQUH9g3nbA" title="Lab 2: Interaction" allowfullscreen></iframe>
           </div>
-        </div>
-
-        <div class="card-item">
+        </article>
+        <article class="card-item" id="lab3">
           <h3>Lab 3: Material Design</h3>
           <p>Applied Material 3 themes, typography, colors, and cards.</p>
-          <p><em>Reflection:</em> Learned how consistent color schemes improve readability and UX.</p>
+          <p><em>Reflection:</em> Learned how consistent color schemes improve readability and UX. EarthlyGo's green theme and card layout come from this lab.</p>
+          <div class="shots">
+<figure><img class="shot" src="images/lab3-1.png" alt="Lab 3, screenshot 1: Material 3 theme" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Lab 3, screenshot 1: Material 3 theme</figcaption></figure>
+<figure><img class="shot" src="images/lab3-2.png" alt="Lab 3, screenshot 2: cards and typography" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Lab 3, screenshot 2: cards and typography</figcaption></figure>
+</div>
           <div class="video-wrap">
-            <iframe src="https://www.youtube.com/embed/nE4cIYXFoU0" title="Lab 3 Material Design" allowfullscreen></iframe>
+            <iframe src="https://www.youtube.com/embed/nE4cIYXFoU0" title="Lab 3: Material Design" allowfullscreen></iframe>
           </div>
-        </div>
-
-        <div class="card-item">
+        </article>
+        <article class="card-item" id="lab4">
           <h3>Lab 4: Navigation</h3>
           <p>Implemented multi-screen navigation using NavHost and bottom bar.</p>
-          <p><em>Reflection:</em> Learned how to pass route arguments cleanly between screens.</p>
+          <p><em>Reflection:</em> Learned how to pass route arguments cleanly between screens. I used the same pattern for the <code>Detail/{itemId}</code> route in the app.</p>
+          <div class="shots">
+<figure><img class="shot" src="images/lab4-1.png" alt="Lab 4, screenshot 1: bottom navigation bar" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Lab 4, screenshot 1: bottom navigation bar</figcaption></figure>
+<figure><img class="shot" src="images/lab4-2.png" alt="Lab 4, screenshot 2: screen opened with a route argument" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Lab 4, screenshot 2: screen opened with a route argument</figcaption></figure>
+</div>
           <div class="video-wrap">
-            <iframe src="https://www.youtube.com/embed/EeK9KErvzOU" title="Lab 4 Navigation" allowfullscreen></iframe>
+            <iframe src="https://www.youtube.com/embed/EeK9KErvzOU" title="Lab 4: Navigation" allowfullscreen></iframe>
           </div>
-        </div>
-
-        <div class="card-item">
+        </article>
+        <article class="card-item" id="lab5">
           <h3>Lab 5: Room Database</h3>
           <p>Persisted user records locally using Room, DAO, and Repository.</p>
-          <p><em>Reflection:</em> Understood how Flow and StateFlow keep the UI synced with local data.</p>
+          <p><em>Reflection:</em> Understood how Flow and StateFlow keep the UI synced with local data. This is the same structure my Project 2 History screen uses.</p>
+          <div class="shots">
+<figure><img class="shot" src="images/lab5-1.png" alt="Lab 5, screenshot 1: records saved in Room" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Lab 5, screenshot 1: records saved in Room</figcaption></figure>
+<figure><img class="shot" src="images/lab5-2.png" alt="Lab 5, screenshot 2: list updating from the database" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Lab 5, screenshot 2: list updating from the database</figcaption></figure>
+</div>
           <div class="video-wrap">
-            <iframe src="https://www.youtube.com/embed/J9Q8QCW9BXg" title="Lab 5 Room" allowfullscreen></iframe>
+            <iframe src="https://www.youtube.com/embed/J9Q8QCW9BXg" title="Lab 5: Room Database" allowfullscreen></iframe>
           </div>
-        </div>
+        </article>
       </div>
     </section>
 
-    <!-- 3. PROJECT SUBMISSIONS -->
-    <section id="projects">
-      <h2>3. Project Submissions</h2>
-      <div class="grid">
-        <div class="card-item">
-          <h3>Project 1: EarthlyGo (Core App)</h3>
-          <p><strong>Problem:</strong> People want to recycle more consistently but lack a simple way to track progress.</p>
-          <p><strong>Scope:</strong> Lab 4 navigation + 5 working screens (Home, Recycle, Progress, History, Detail) with ViewModel state.</p>
-          <p><strong>Lessons Learned:</strong> Keeping state centralized in a ViewModel prevents UI bugs across screens.</p>
-          <div class="video-wrap">
-            <iframe src="https://www.youtube.com/embed/j-pOfmn_G5Y" title="Project 1" allowfullscreen></iframe>
-          </div>
-          <a class="btn secondary" href="GANTI_LINK_GITHUB_PROJECT1" target="_blank">GitHub Repo</a>
-        </div>
-
-        <div class="card-item">
-          <h3>Project 2: EarthlyGo (Connected App)</h3>
-          <p><strong>Problem:</strong> Manual recycling logs can be tedious and isolated from community efforts.</p>
-          <p><strong>Scope:</strong> 7 screens adding <strong>Scan</strong> (ML Kit camera sensor + Open Food Facts API via Retrofit) and <strong>Community</strong> (Firebase Firestore), plus local Room storage.</p>
-          <p><strong>Lessons Learned:</strong> Handling real-world API edge cases (such as barcodes not found in Open Food Facts) and debugging ViewModel syntax taught me how data flows cleanly from sensor to cloud.</p>
-          <div class="video-wrap">
-            <iframe src="https://www.youtube.com/embed/VIDEO_ID_PROJECT2" title="Project 2 VSR" allowfullscreen></iframe>
-          </div>
-          <a class="btn secondary" href="https://github.com/a210906-cmd/A210906_ASYIQIN_DR.NORIZAL_PROJECT2" target="_blank">GitHub Repo</a>
-        </div>
+    <section id="project1">
+      <h2>3. Project 1: EarthlyGo (Core App)</h2>
+      <p><strong>Problem statement:</strong> People want to recycle more consistently but lack a simple way to record what they recycle and see their progress.</p>
+      <p><strong>What I built:</strong> Lab 4 navigation plus five working screens (Home, Recycle, Progress, History, Detail), with app state shared through a ViewModel.</p>
+      <p><strong>Lessons learned:</strong> Keeping state in one ViewModel prevents screens from showing different data, and it made it easy to add new screens later.</p>
+      <div class="shots">
+<figure><img class="shot" src="images/p1-1.png" alt="Home" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Home</figcaption></figure>
+<figure><img class="shot" src="images/p1-2.png" alt="Recycle" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Recycle</figcaption></figure>
+<figure><img class="shot" src="images/p1-3.png" alt="Progress" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Progress</figcaption></figure>
+<figure><img class="shot" src="images/p1-4.png" alt="History" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>History</figcaption></figure>
+<figure><img class="shot" src="images/p1-5.png" alt="Detail" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Detail</figcaption></figure>
+</div>
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/j-pOfmn_G5Y" title="Project 1 VSR" allowfullscreen></iframe>
+      </div>
+      <div>
+        <a class="btn" href="https://github.com/a210906-cmd/A210906_ASYIQIN_DR.NORIZAL_PROJECT1" target="_blank" rel="noopener">Project 1 GitHub Repo</a>
       </div>
     </section>
 
-    <!-- 4. REFLECTION & LEARNING JOURNEY -->
+    <section id="project2">
+      <h2>4. Project 2: EarthlyGo (Connected App)</h2>
+      <p><strong>Problem statement:</strong> Recycling logs kept only on one phone are isolated: users cannot see what they have learned about each material, where they shared from, or what others in the community are doing.</p>
+      <p><strong>What I built:</strong> I extended Project 1 to seven screens and added the four required pillars. Each one is described below.</p>
+
+      <h3>The four technical pillars</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pillar</th><th>What I used</th><th>Where it appears in the app</th></tr></thead>
+          <tbody>
+            <tr><td>Local persistence</td><td>Room (<code>RecycleItem</code>, <code>RecycleDao</code>, <code>RecycleDatabase</code>) with a Repository and ViewModel</td><td>Recycle form saves items on the device; History and Progress read them back and still work offline.</td></tr>
+            <tr><td>Cloud integration</td><td>Firebase Firestore, collection <code>community_items</code>, real-time snapshot listener</td><td>Share sends an item to the cloud; the Community screen updates live for every user.</td></tr>
+            <tr><td>Data from the internet</td><td>Wikipedia REST API (page summary), parsed from JSON</td><td>The Material Guide on the Detail screen loads live text for the item's material, with an offline fallback tip.</td></tr>
+            <tr><td>Sensor</td><td>GPS through the Fused Location Provider, then Geocoder to get a place name</td><td>The Share Location screen detects where the user is when sharing, after a runtime permission request.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Seven screens</h3>
+      <p>Home, Recycle, Progress, History, Detail, Share Location and Community.</p>
+      <div class="shots">
+<figure><img class="shot" src="images/p2-1.png" alt="Home" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Home</figcaption></figure>
+<figure><img class="shot" src="images/p2-2.png" alt="Recycle" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Recycle</figcaption></figure>
+<figure><img class="shot" src="images/p2-3.png" alt="Progress" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Progress</figcaption></figure>
+<figure><img class="shot" src="images/p2-4.png" alt="History" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>History</figcaption></figure>
+<figure><img class="shot" src="images/p2-5.png" alt="Detail (live Wikipedia guide)" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Detail (live Wikipedia guide)</figcaption></figure>
+<figure><img class="shot" src="images/p2-6.png" alt="Share Location (GPS)" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Share Location (GPS)</figcaption></figure>
+<figure><img class="shot" src="images/p2-7.png" alt="Community (Firestore)" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Community (Firestore)</figcaption></figure>
+</div>
+
+      <h3>How data flows</h3>
+      <p>Personal records stay in Room on the phone. When the user chooses Share, a copy of the item and the detected location is written to Firestore, which holds the shared community data. The two stores are separate on purpose, so private history stays private.</p>
+
+      <h3>Lessons learned</h3>
+      <p>Deciding which data belongs on the device and which in the cloud shaped the whole design. I also learned to handle failure paths: a denied location permission or missing internet shows a fallback instead of crashing the app.</p>
+
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID_PROJECT2" title="Project 2 VSR" allowfullscreen></iframe>
+      </div>
+      <div>
+        <a class="btn" href="https://github.com/a210906-cmd/A210906_ASYIQIN_DR.NORIZAL_PROJECT2" target="_blank" rel="noopener">Project 2 GitHub Repo</a>
+      </div>
+    </section>
+
     <section id="reflection">
-      <h2>4. Reflection &amp; Learning Journey</h2>
-      <p>Starting from simple static layouts in Lab 1, building EarthlyGo up to Project 2 helped me connect UI, state management, local storage (Room), live internet data (Retrofit + Open Food Facts), hardware sensors (ML Kit barcode scanner), and cloud sync (Firebase Firestore) in one working app.</p>
-      <p>My biggest challenges were fixing ViewModel scope/import errors and understanding why some local Malaysian barcodes returned <em>"Product not found"</em> from Open Food Facts. Testing with international barcodes like Nutella (<code>3017620422003</code>) and verifying Firestore documents in <code>community_items</code> gave me confidence in end-to-end debugging.</p>
-      <p>In terms of SDG impact, EarthlyGo encourages users to log, measure, and share recycling habits, turning small daily actions into visible community progress.</p>
+      <h2>5. Reflection &amp; Learning Journey</h2>
+      <h3>Growth from Lab 1 to Project 2</h3>
+      <p>I started with static layouts in Lab 1, then learned to react to input with state (Lab 2), style with Material 3 (Lab 3), move between screens (Lab 4) and store data with Room (Lab 5). In Project 1 these skills came together in a five-screen app with a shared ViewModel. In Project 2 I connected that app to the outside world: live internet data, a hardware sensor and a cloud database.</p>
+      <h3>Challenges</h3>
+      <p>My biggest early challenge was ViewModel scope and import errors, which taught me how data should flow from the database through the Repository and ViewModel to the screen. I first prototyped a barcode-scanning flow with Open Food Facts, then changed direction to GPS and the Wikipedia API for the final version. The hardest design question was why the app needs both a typed recycling centre and a detected GPS location. I settled on this: the typed centre is the personal record saved in Room, and the GPS location describes where the user is when sharing with the community.</p>
+      <p>Working with the sensor also showed me that real devices behave differently from the ideal case. Permission can be denied, location can be off and the geocoder can return nothing, so each step needs a fallback.</p>
+      <h3>SDG impact</h3>
+      <p>EarthlyGo supports SDG 12, in particular the aim of reducing waste through recycling. It makes each recycling action visible by logging the material, weight and place, shows the user's progress against a goal, teaches them about the material through live information, and lets them share activity with a community so that small daily actions encourage others.</p>
     </section>
 
-    <!-- 5. SKILLS & TECH STACK -->
     <section id="skills">
-      <h2>5. Skills &amp; Tech Stack</h2>
+      <h2>6. Skills &amp; Tech Stack</h2>
       <div class="tags">
         <span class="tag">Kotlin</span>
         <span class="tag">Jetpack Compose</span>
         <span class="tag">Material 3</span>
         <span class="tag">Navigation Compose</span>
-        <span class="tag">MVVM &amp; StateFlow</span>
+        <span class="tag">MVVM, ViewModel &amp; StateFlow</span>
+        <span class="tag">Coroutines &amp; Flow</span>
         <span class="tag">Room Database</span>
         <span class="tag">Firebase Firestore</span>
-        <span class="tag">Retrofit &amp; OkHttp</span>
-        <span class="tag">ML Kit Barcode Scanner</span>
+        <span class="tag">REST API &amp; JSON</span>
+        <span class="tag">Fused Location Provider (GPS)</span>
+        <span class="tag">Geocoder</span>
+        <span class="tag">Android runtime permissions</span>
         <span class="tag">Git &amp; GitHub</span>
       </div>
     </section>
 
-    <!-- 6. RESOURCES & REFERENCES -->
     <section id="resources">
-      <h2>6. Resources &amp; References</h2>
+      <h2>7. Resources &amp; References</h2>
       <ul>
-        <li><a href="https://world.openfoodfacts.org/" target="_blank">Open Food Facts API</a> – Public REST API for product barcode lookup.</li>
-        <li><a href="https://developers.google.com/ml-kit/vision/barcode-scanning" target="_blank">Google ML Kit Code Scanner</a> – Camera sensor barcode scanning.</li>
-        <li><a href="https://firebase.google.com/docs/firestore" target="_blank">Firebase Cloud Firestore Documentation</a> – Cloud data sync for Community Board.</li>
-        <li><a href="https://developer.android.com/compose" target="_blank">Android Jetpack Compose Documentation</a> – UI &amp; Material 3 guidelines.</li>
-        <li><strong>AI Assistance Acknowledgement:</strong> Used AI assistance for debugging Kotlin syntax/ViewModel errors, simplifying API packaging display, and structuring this e-Portfolio template.</li>
+        <li><a href="https://en.wikipedia.org/api/rest_v1/" target="_blank" rel="noopener">Wikipedia REST API</a>: free public API used for the Material Guide.</li>
+        <li><a href="https://developers.google.com/location-context/fused-location-provider" target="_blank" rel="noopener">Fused Location Provider</a>: GPS location for the Share Location screen.</li>
+        <li><a href="https://developer.android.com/reference/android/location/Geocoder" target="_blank" rel="noopener">Android Geocoder</a>: converts coordinates into a place name.</li>
+        <li><a href="https://developer.android.com/training/data-storage/room" target="_blank" rel="noopener">Room persistence library</a>: local database.</li>
+        <li><a href="https://firebase.google.com/docs/firestore" target="_blank" rel="noopener">Cloud Firestore documentation</a>: Community Board data.</li>
+        <li><a href="https://developer.android.com/compose" target="_blank" rel="noopener">Jetpack Compose documentation</a>: UI, Material 3 and navigation.</li>
+        <li><strong>AI assistance acknowledgement:</strong> I used AI assistance to help debug Kotlin and ViewModel errors, to help me understand how my code works for the live Q&amp;A, and to help structure this e-Portfolio page.</li>
       </ul>
     </section>
 
-    <!-- 7. LAB & PROJECT LINKS -->
     <section id="links">
-      <h2>7. Lab &amp; Project GitHub Links</h2>
+      <h2>8. Project GitHub Links</h2>
       <ul>
-        <li><a href="https://github.com/a210906-cmd/A210906_ASYIQIN_DR.NORIZAL_PROJECT2" target="_blank">Project 2 GitHub Repository (EarthlyGo)</a></li>
-        <li><a href="GANTI_LINK_FOLDER_OR_GITHUB_LABS" target="_blank">Lab 1–5 &amp; Project 1 Folder / Repository</a></li>
+        <li><a href="https://github.com/a210906-cmd/A210906_ASYIQIN_DR.NORIZAL_PROJECT1" target="_blank" rel="noopener">Project 1 GitHub repository (EarthlyGo core app)</a></li>
+        <li><a href="https://github.com/a210906-cmd/A210906_ASYIQIN_DR.NORIZAL_PROJECT2" target="_blank" rel="noopener">Project 2 GitHub repository (EarthlyGo connected app)</a></li>
       </ul>
     </section>
   </main>
