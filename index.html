@@ -3,209 +3,329 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="TTTM2213 Mobile Application Programming e-Portfolio: Labs 1-5, Project 1 and Project 2 (EarthlyGo, SDG 12)." />
-  <title>A210906_NURASYIQIN | e-Portfolio</title>
+  <meta name="description" content="EarthlyGo e-Portfolio by Nur Asyiqin (A210906): Labs 1-5, Project 1 and Project 2 for TTTM2213 Mobile Application Programming. SDG 12." />
+  <title>EarthlyGo | A210906_NurAsyiqin_DrNorizal_Project2 | e-Portfolio</title>
+  <script>document.documentElement.classList.add('js');</script>
   <style>
     :root {
-      --primary: #1b5e20;
-      --primary-light: #e8f5e9;
-      --accent: #2e7d32;
-      --bg: #f6f8f5;
-      --card: #ffffff;
-      --text: #1f2933;
-      --muted: #52606d;
-      --border: #d9e2dc;
+      --g900: #0c3317; --g800: #14532d; --g700: #1b6b35; --g600: #2e8b4a; --g100: #e6f4ea; --g50: #f3faf5;
+      --lime: #c8e86b; --ink: #11231a; --muted: #55675c; --line: #dce8de; --bg: #f6faf6; --card: #ffffff;
+      --radius: 18px; --shadow: 0 10px 30px rgba(12, 51, 23, .08);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    a { color: var(--g700); }
+    a:focus-visible, button:focus-visible { outline: 3px solid #f4b400; outline-offset: 3px; border-radius: 6px; }
+    img { max-width: 100%; }
+    code { background: var(--g100); color: var(--g800); padding: .05rem .4rem; border-radius: 6px; font-size: .88em; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* NAV */
+    .topbar { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .topbar .wrap { display: flex; align-items: center; gap: 1rem; height: 62px; }
+    .brand { display: flex; align-items: center; gap: .55rem; font-weight: 800; font-size: 1.15rem; color: var(--g800); text-decoration: none; letter-spacing: -.01em; flex-shrink: 0; }
+    .brand .logo { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--g600), var(--g800)); color: #fff; display: grid; place-items: center; }
+    .brand .logo svg { width: 20px; height: 20px; }
+    .links { display: flex; gap: .15rem; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+    .links::-webkit-scrollbar { display: none; }
+    .links a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: .88rem; padding: .4rem .75rem; border-radius: 999px; white-space: nowrap; transition: background .2s, color .2s; }
+    .links a:hover { background: var(--g100); color: var(--g800); }
+    .links a.active { background: var(--g800); color: #fff; }
+
+    /* HERO */
+    .hero { position: relative; overflow: hidden; color: #fff; background: radial-gradient(900px 420px at 85% -10%, rgba(200,232,107,.28), transparent 60%), radial-gradient(700px 400px at -10% 110%, rgba(46,139,74,.55), transparent 60%), linear-gradient(135deg, var(--g900), var(--g800) 60%, var(--g700)); }
+    .hero::after { content: ""; position: absolute; width: 520px; height: 520px; right: -160px; bottom: -260px; border-radius: 50%; border: 60px solid rgba(255,255,255,.05); }
+    .hero .wrap { display: grid; grid-template-columns: 1.25fr .75fr; gap: 2.5rem; align-items: center; padding-top: 4.5rem; padding-bottom: 4.5rem; position: relative; z-index: 1; }
+    .eyebrow { display: inline-flex; align-items: center; gap: .5rem; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--lime); }
+    .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--lime); border-radius: 2px; }
+    .hero h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.02; letter-spacing: -.03em; margin: .8rem 0 1rem; font-weight: 800; }
+    .hero h1 span { color: var(--lime); }
+    .hero .lead { font-size: 1.12rem; max-width: 52ch; color: rgba(255,255,255,.88); margin-bottom: 1.4rem; }
+    .hero .by { font-size: .95rem; color: rgba(255,255,255,.75); margin-bottom: 1.6rem; }
+    .hero .by strong { color: #fff; }
+    .cta { display: flex; flex-wrap: wrap; gap: .7rem; }
+    .btn { display: inline-flex; align-items: center; gap: .45rem; padding: .7rem 1.2rem; border-radius: 12px; font-weight: 700; font-size: .92rem; text-decoration: none; transition: transform .15s, box-shadow .15s, background .15s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.primary { background: var(--lime); color: var(--g900); box-shadow: 0 8px 20px rgba(0,0,0,.2); }
+    .btn.ghost { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.3); }
+    .btn.dark { background: var(--g800); color: #fff; }
+    .btn.dark:hover { background: var(--g700); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin-top: 2.2rem; max-width: 560px; }
+    .stat { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: 14px; padding: .7rem .5rem; text-align: center; }
+    .stat b { display: block; font-size: 1.5rem; line-height: 1.1; color: var(--lime); }
+    .stat small { font-size: .72rem; color: rgba(255,255,255,.8); text-transform: uppercase; letter-spacing: .06em; }
+    .hero-phone { justify-self: center; width: min(250px, 70vw); transform: rotate(4deg); }
+    .hero-phone .frame { border: 8px solid #0a1a10; border-radius: 34px; background: var(--g800); box-shadow: 0 30px 60px rgba(0,0,0,.4); min-height: 360px; }
+
+    /* SECTIONS */
+    section.block { padding: 4.5rem 0 1rem; }
+    .sec-head { margin-bottom: 1.8rem; max-width: 680px; }
+    .sec-head .eyebrow { color: var(--g600); }
+    .sec-head .eyebrow::before { background: var(--g600); }
+    .sec-head h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); letter-spacing: -.02em; line-height: 1.15; margin: .5rem 0 .6rem; color: var(--g900); }
+    .sec-head p { color: var(--muted); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); }
+    h3 { font-size: 1.15rem; color: var(--g800); letter-spacing: -.01em; }
+    p { margin-bottom: .6rem; }
+
+    /* PROFILE */
+    .profile { display: grid; grid-template-columns: .9fr 1.1fr; gap: 1.25rem; }
+    .facts { display: grid; gap: .9rem; }
+    .fact { display: grid; grid-template-columns: 110px 1fr; gap: .75rem; padding-bottom: .9rem; border-bottom: 1px dashed var(--line); }
+    .fact:last-child { border-bottom: 0; padding-bottom: 0; }
+    .fact dt { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--g600); padding-top: .15rem; }
+    .fact dd { font-weight: 600; }
+    .about p { color: #2a3d32; }
+    .sdg { margin-top: 1rem; display: flex; gap: 1rem; align-items: center; background: linear-gradient(135deg, var(--g800), var(--g600)); color: #fff; border-radius: 16px; padding: 1.1rem 1.2rem; }
+    .sdg .num { flex-shrink: 0; width: 64px; height: 64px; border-radius: 16px; background: var(--lime); color: var(--g900); display: grid; place-items: center; font-weight: 800; line-height: 1; text-align: center; font-size: .72rem; }
+    .sdg .num b { display: block; font-size: 1.5rem; }
+    .about .sdg p { margin: 0; font-size: .95rem; color: #fff; }
+    .sdg em { color: var(--lime); font-style: normal; }
+
+    /* LABS */
+    .labs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 1.25rem; }
+    .lab { display: flex; flex-direction: column; gap: .7rem; transition: transform .2s, box-shadow .2s; }
+    .lab:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(12,51,23,.14); }
+    .lab-head { display: flex; align-items: center; gap: .7rem; }
+    .badge { background: var(--g100); color: var(--g800); font-weight: 800; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; padding: .3rem .65rem; border-radius: 999px; }
+    blockquote { background: var(--g50); border-left: 4px solid var(--g600); border-radius: 0 12px 12px 0; padding: .7rem .95rem; font-size: .93rem; color: #2a3d32; }
+    blockquote strong { display: block; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--g600); margin-bottom: .15rem; }
+    .lab-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: .6rem; }
+    .lab-shot { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+    .lab-shot img { display: block; width: 100%; height: auto; cursor: zoom-in; transition: transform .25s; }
+    .lab-shot:hover img { transform: scale(1.03); }
+    .lab-shot figcaption, .phone figcaption { font-size: .75rem; color: var(--muted); padding: .35rem .55rem; line-height: 1.35; }
+    .lab-shot.missing { border-style: dashed; }
+    .lab-shot.missing::before { content: "Screenshot pending"; display: grid; place-items: center; min-height: 90px; font-size: .75rem; color: var(--muted); background: var(--bg); }
+    .video-wrap { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 14px; background: #0c1a12; box-shadow: 0 8px 24px rgba(12,51,23,.18); margin-top: auto; }
+    .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    /* PROJECTS */
+    .project { display: grid; gap: 1.5rem; }
+    .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .trio .card { box-shadow: none; background: var(--g50); }
+    .trio h3 { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--g600); margin-bottom: .35rem; }
+    .trio p { margin: 0; }
+    .gallery { display: flex; gap: 1.1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: .5rem .25rem 1.1rem; scrollbar-color: var(--g600) transparent; }
+    .phone { flex: 0 0 172px; scroll-snap-align: start; }
+    .frame { border: 6px solid #12241a; border-radius: 26px; overflow: hidden; background: #fff; box-shadow: 0 12px 28px rgba(12,51,23,.22); }
+    .frame img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+    .frame.missing { border-style: dashed; border-color: #9db3a4; box-shadow: none; }
+    .frame.missing::before { content: "Screenshot pending"; display: grid; place-items: center; min-height: 290px; font-size: .78rem; color: var(--muted); background: var(--bg); padding: .5rem; text-align: center; }
+    .hero-phone .frame.missing { border-style: solid; border-color: #0a1a10; }
+    .hero-phone .frame.missing::before { content: "EarthlyGo"; min-height: 360px; font-size: 1.6rem; font-weight: 800; color: var(--lime); background: transparent; }
+    .phone figcaption { text-align: center; font-weight: 600; color: var(--ink); }
+    .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .pillar { position: relative; padding-top: 2.6rem; }
+    .pillar .n { position: absolute; top: 1rem; left: 1.5rem; width: 30px; height: 30px; border-radius: 9px; background: var(--g800); color: var(--lime); font-weight: 800; display: grid; place-items: center; font-size: .9rem; }
+    .pillar .tag { display: inline-block; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--g600); margin-bottom: .25rem; }
+    .pillar h3 { margin-bottom: .35rem; }
+    .pillar p { font-size: .92rem; color: #2a3d32; }
+    .pillar p b { color: var(--g800); }
+    .flow { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: stretch; }
+    .flow .node { border-radius: 16px; padding: 1.1rem 1.2rem; border: 1px solid var(--line); background: #fff; }
+    .flow .node.cloud { background: var(--g800); color: #fff; border: 0; }
+    .flow .node h4 { font-size: 1.05rem; margin-bottom: .2rem; }
+    .flow .node small { display: block; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--g600); font-weight: 700; margin-bottom: .2rem; }
+    .flow .node.cloud small { color: var(--lime); }
+    .flow .node p { font-size: .9rem; margin: 0; }
+    .flow .arrow { display: grid; place-items: center; text-align: center; font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--g600); }
+    .flow .arrow span { display: block; font-size: 1.8rem; line-height: 1; }
+    .repo-row { display: flex; flex-wrap: wrap; gap: .7rem; }
+
+    /* REFLECTION */
+    .reflect { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .reflect .card:first-child { grid-column: 1 / -1; }
+    .reflect h3 { margin-bottom: .5rem; }
+
+    /* SKILLS */
+    .skill-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+    .skill-groups h3 { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--g600); margin-bottom: .7rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .tag-chip { background: var(--g100); color: var(--g800); padding: .3rem .75rem; border-radius: 999px; font-size: .85rem; font-weight: 600; }
+
+    /* RESOURCES + LINKS */
+    .res-list { list-style: none; display: grid; gap: .6rem; }
+    .res-list li { padding: .75rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .res-list a { font-weight: 700; }
+    .res-list li.ack { background: var(--g50); border-color: var(--g100); }
+    .link-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .link-card { display: block; text-decoration: none; color: var(--ink); transition: transform .2s, box-shadow .2s; }
+    .link-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(12,51,23,.14); }
+    .link-card small { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--g600); font-weight: 800; }
+    .link-card h3 { margin: .2rem 0 .3rem; }
+    .link-card span { color: var(--g700); font-weight: 700; font-size: .9rem; }
+
+    footer { margin-top: 4.5rem; background: var(--g900); color: rgba(255,255,255,.8); padding: 2.2rem 0; font-size: .9rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; }
+    footer .brand { color: #fff; }
+    footer a { color: var(--lime); }
+
+    /* LIGHTBOX */
+    .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(6,20,11,.88); display: none; align-items: center; justify-content: center; flex-direction: column; gap: .8rem; padding: 1.5rem; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-height: 80vh; max-width: min(92vw, 900px); border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+    .lightbox p { color: #fff; margin: 0; font-size: .92rem; text-align: center; }
+    .lightbox button { position: absolute; top: 1rem; right: 1rem; background: #fff; border: 0; border-radius: 999px; width: 42px; height: 42px; font-size: 1.4rem; cursor: pointer; }
+
+    /* REVEAL */
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      .btn, .lab, .link-card { transition: none; }
     }
-    a:focus-visible, .btn:focus-visible { outline: 3px solid #f9a825; outline-offset: 2px; }
-    header {
-      background: var(--primary);
-      color: #fff;
-      padding: 2.5rem 1.25rem;
-      text-align: center;
+
+    @media (max-width: 860px) {
+      .hero .wrap { grid-template-columns: 1fr; padding-top: 3rem; padding-bottom: 3.2rem; }
+      .hero-phone { display: none; }
+      .profile { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: 1fr; }
+      .flow .arrow span { transform: rotate(90deg); }
+      .brand .name { display: none; }
     }
-    header h1 { font-size: 1.9rem; margin-bottom: 0.4rem; }
-    header p { opacity: 0.92; font-size: 1rem; }
-    nav {
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.6rem 1rem;
+    @media (max-width: 520px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .fact { grid-template-columns: 1fr; gap: .1rem; }
+      section.block { padding-top: 3.2rem; }
     }
-    nav a {
-      text-decoration: none;
-      color: var(--primary);
-      font-weight: 600;
-      font-size: 0.9rem;
-      padding: 0.35rem 0.7rem;
-      border-radius: 999px;
-    }
-    nav a:hover { background: var(--primary-light); }
-    main {
-      max-width: 1000px;
-      margin: 2rem auto;
-      padding: 0 1.25rem 3rem;
-      display: grid;
-      gap: 1.5rem;
-    }
-    section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-    }
-    h2 {
-      color: var(--primary);
-      font-size: 1.35rem;
-      margin-bottom: 0.9rem;
-      border-bottom: 2px solid var(--primary-light);
-      padding-bottom: 0.4rem;
-    }
-    h3 { color: var(--accent); margin: 0.4rem 0 0.3rem; font-size: 1.05rem; }
-    p { margin-bottom: 0.5rem; max-width: 75ch; }
-    code { background: var(--primary-light); padding: 0 0.3rem; border-radius: 4px; font-size: 0.9em; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
-    .card-item {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem;
-      background: #fbfdfb;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.6rem; }
-    figure { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #fff; }
-    figure img { display: block; width: 100%; height: auto; }
-    figcaption { font-size: 0.78rem; color: var(--muted); padding: 0.35rem 0.5rem; }
-    figure.missing { border-style: dashed; }
-    figure.missing::before {
-      content: "Screenshot pending";
-      display: flex; align-items: center; justify-content: center;
-      min-height: 110px; color: var(--muted); font-size: 0.8rem; background: var(--bg);
-    }
-    .video-wrap {
-      position: relative; width: 100%; padding-bottom: 56.25%; height: 0;
-      overflow: hidden; border-radius: 8px; background: #e9ecea; margin-top: 0.35rem;
-    }
-    .video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
-    .btn {
-      display: inline-block; margin-top: 0.4rem; margin-right: 0.4rem; padding: 0.45rem 0.9rem;
-      background: var(--primary); color: #fff; text-decoration: none; border-radius: 6px;
-      font-size: 0.88rem; font-weight: 500;
-    }
-    .btn.secondary { background: var(--primary-light); color: var(--primary); border: 1px solid var(--border); }
-    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
-    .tag { background: var(--primary-light); color: var(--primary); padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.85rem; font-weight: 500; }
-    .table-wrap { overflow-x: auto; }
-    table { border-collapse: collapse; width: 100%; font-size: 0.92rem; min-width: 560px; }
-    th, td { text-align: left; padding: 0.55rem 0.7rem; border: 1px solid var(--border); vertical-align: top; }
-    th { background: var(--primary-light); color: var(--primary); }
-    ul { padding-left: 1.25rem; }
-    li { margin-bottom: 0.35rem; }
-    footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1.5rem 1rem 2.5rem; }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>Nur Asyiqin Binti Amiroi: Mobile Programming e-Portfolio</h1>
-    <p>A210906_NurAsyiqin · TM2213 Mobile Application Programming</p>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="EarthlyGo home"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7 6 4 10 4 14a8 8 0 0 0 16 0c0-4-3-8-8-12z" fill="currentColor"/><path d="M12 7v13M12 13l-3-3M12 16l3-3" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg></span><span class="name">EarthlyGo</span></a>
+      <nav class="links" aria-label="Sections">
+        <a href="#profile">Profile</a>
+        <a href="#labs">Labs 1-5</a>
+        <a href="#project1">Project 1</a>
+        <a href="#project2">Project 2</a>
+        <a href="#reflection">Reflection</a>
+        <a href="#skills">Skills</a>
+        <a href="#resources">Resources</a>
+        <a href="#links">GitHub</a>
+      </nav>
+    </div>
   </header>
 
-  <nav aria-label="Sections">
-    <a href="#profile">Profile</a>
-    <a href="#labs">Labs 1-5</a>
-    <a href="#project1">Project 1</a>
-    <a href="#project2">Project 2</a>
-    <a href="#reflection">Reflection</a>
-    <a href="#skills">Skills</a>
-    <a href="#resources">Resources</a>
-    <a href="#links">GitHub Links</a>
-  </nav>
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">e-Portfolio · TTTM2213 Mobile Application Programming</span>
+        <h1>Earthly<span>Go</span></h1>
+        <p class="lead">Making everyday recycling easier, trackable, and community-driven. An Android app built with Kotlin and Jetpack Compose for SDG 12.</p>
+        <p class="by">Built by <strong>Nur Asyiqin Binti Amiroi</strong> (A210906) · Instructor: Dr. Norizal</p>
+        <div class="cta">
+          <a class="btn primary" href="#project2">See Project 2</a>
+          <a class="btn ghost" href="#labs">Browse the labs</a>
+          <a class="btn ghost" href="https://github.com/a210906-cmd/A210906_ASYIQIN_DR.NORIZAL_PROJECT2" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="stats" aria-label="Highlights">
+          <div class="stat"><b>7</b><small>Screens</small></div>
+          <div class="stat"><b>4</b><small>Pillars</small></div>
+          <div class="stat"><b>5</b><small>Labs</small></div>
+          <div class="stat"><b>12</b><small>SDG</small></div>
+        </div>
+      </div>
+      <figure class="phone hero-phone" aria-hidden="true">
+        <div class="frame"><img src="p2-1.jpg" alt="" onerror="this.parentElement.classList.add('missing');this.remove()"></div>
+      </figure>
+    </div>
+  </section>
 
-  <main>
-    <section id="profile">
-      <h2>1. Student Profile</h2>
-      <p><strong>Name:</strong> Nur Asyiqin Binti Amiroi</p>
-      <p><strong>Matric No.:</strong> A210906</p>
-      <p><strong>Programme:</strong> Computer Science, Faculty of Information Science and Technology</p>
-      <p><strong>Instructor:</strong> Dr. Norizal</p>
-      <p><strong>Short introduction:</strong> I am an undergraduate Computer Science student learning to build practical, modern Android applications using Kotlin and Jetpack Compose.</p>
-      <p><strong>Learning goals:</strong> To master Android UI design, navigation, local and cloud databases, REST API integration, and hardware sensors.</p>
-      <p><strong>Chosen SDG:</strong> SDG 12, Responsible Consumption and Production. <em>"Making everyday recycling easier, trackable, and community-driven through EarthlyGo."</em></p>
+  <main class="wrap">
+
+    <section class="block" id="profile">
+      <div class="sec-head reveal">
+        <span class="eyebrow">01 · About me</span>
+        <h2>Student Profile</h2>
+        <p>The developer behind EarthlyGo and what I set out to learn.</p>
+      </div>
+      <div class="profile">
+        <div class="card reveal">
+          <dl class="facts">
+            <div class="fact"><dt>Name</dt><dd>Nur Asyiqin Binti Amiroi</dd></div>
+            <div class="fact"><dt>Matric No.</dt><dd>A210906</dd></div>
+            <div class="fact"><dt>Programme</dt><dd>Computer Science, Faculty of Information Science and Technology</dd></div>
+            <div class="fact"><dt>Instructor</dt><dd>Dr. Norizal</dd></div>
+          </dl>
+        </div>
+        <div class="card about reveal">
+          <h3>Introduction</h3>
+          <p>I am an undergraduate Computer Science student learning to build practical, modern Android applications using Kotlin and Jetpack Compose.</p>
+          <h3>Learning goals</h3>
+          <p>To master Android UI design, navigation, local and cloud databases, REST API integration, and hardware sensors.</p>
+          <div class="sdg">
+            <div class="num"><div>SDG<b>12</b></div></div>
+            <p><strong>Responsible Consumption and Production.</strong> <em>"Making everyday recycling easier, trackable, and community-driven through EarthlyGo."</em></p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="labs">
-      <h2>2. Lab Submissions (Lab 1 to Lab 5)</h2>
-      <div class="grid">
-        <article class="card-item" id="lab1">
-          <h3>Lab 1: UI Design</h3>
+    <section class="block" id="labs">
+      <div class="sec-head reveal">
+        <span class="eyebrow">02 · Practice</span>
+        <h2>Lab Submissions</h2>
+        <p>Five labs that became the building blocks of EarthlyGo. Click a screenshot to enlarge it.</p>
+      </div>
+      <div class="labs-grid">
+        <article class="card lab reveal" id="lab1">
+          <div class="lab-head"><span class="badge">Lab 1</span><h3>UI Design</h3></div>
           <p>Built basic Jetpack Compose layouts and reusable UI components.</p>
-          <p><em>Reflection:</em> Learned how Column, Row, and Modifiers control spacing and alignment. This became the base for every EarthlyGo screen.</p>
-          <div class="shots">
-<figure><img class="shot" src="Lab1-1.jpg" alt="Lab 1, screenshot 1: Compose layout" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Lab 1, screenshot 1: Compose layout</figcaption></figure>
-</div>
+          <blockquote><strong>Reflection</strong>Learned how Column, Row, and Modifiers control spacing and alignment. This became the base for every EarthlyGo screen.</blockquote>
+          <div class="lab-shots">
+<figure class="lab-shot"><img class="shot" src="Lab1-1.jpg" alt="Lab 1, screenshot 1: Compose layout" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Lab 1, screenshot 1: Compose layout</figcaption></figure>
+          </div>
           <div class="video-wrap">
             <iframe src="https://www.youtube.com/embed/5krTxC-MCA8" title="Lab 1: UI Design" allowfullscreen></iframe>
           </div>
         </article>
-        <article class="card-item" id="lab2">
-          <h3>Lab 2: Interaction</h3>
+        <article class="card lab reveal" id="lab2">
+          <div class="lab-head"><span class="badge">Lab 2</span><h3>Interaction</h3></div>
           <p>Added interactive forms, buttons, and state management.</p>
-          <p><em>Reflection:</em> Understood how <code>remember</code> and state updates trigger recomposition. I reused this idea in the Recycle form of EarthlyGo.</p>
-          <div class="shots">
-<figure><img class="shot" src="Lab2-1.jpg" alt="Lab 2, screenshot 1: interactive form" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Lab 2, screenshot 1: interactive form</figcaption></figure>
-</div>
+          <blockquote><strong>Reflection</strong>Understood how <code>remember</code> and state updates trigger recomposition. I reused this idea in the Recycle form of EarthlyGo.</blockquote>
+          <div class="lab-shots">
+<figure class="lab-shot"><img class="shot" src="Lab2-1.jpg" alt="Lab 2, screenshot 1: interactive form" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Lab 2, screenshot 1: interactive form</figcaption></figure>
+          </div>
           <div class="video-wrap">
             <iframe src="https://www.youtube.com/embed/srQUH9g3nbA" title="Lab 2: Interaction" allowfullscreen></iframe>
           </div>
         </article>
-        <article class="card-item" id="lab3">
-          <h3>Lab 3: Material Design</h3>
+        <article class="card lab reveal" id="lab3">
+          <div class="lab-head"><span class="badge">Lab 3</span><h3>Material Design</h3></div>
           <p>Applied Material 3 themes, typography, colors, and cards.</p>
-          <p><em>Reflection:</em> Learned how consistent color schemes improve readability and UX. EarthlyGo's green theme and card layout come from this lab.</p>
-          <div class="shots">
-<figure><img class="shot" src="Lab3-1.jpg" alt="Lab 3, screenshot 1: Material 3 theme" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Lab 3, screenshot 1: Material 3 theme</figcaption></figure>
-<figure><img class="shot" src="Lab3-2.jpg" alt="Lab 3, screenshot 2: cards and typography" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Lab 3, screenshot 2: cards and typography</figcaption></figure>
-</div>
+          <blockquote><strong>Reflection</strong>Learned how consistent color schemes improve readability and UX. EarthlyGo's green theme and card layout come from this lab.</blockquote>
+          <div class="lab-shots">
+<figure class="lab-shot"><img class="shot" src="Lab3-1.jpg" alt="Lab 3, screenshot 1: Material 3 theme" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Lab 3, screenshot 1: Material 3 theme</figcaption></figure>
+<figure class="lab-shot"><img class="shot" src="Lab3-2.jpg" alt="Lab 3, screenshot 2: cards and typography" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Lab 3, screenshot 2: cards and typography</figcaption></figure>
+          </div>
           <div class="video-wrap">
             <iframe src="https://www.youtube.com/embed/nE4cIYXFoU0" title="Lab 3: Material Design" allowfullscreen></iframe>
           </div>
         </article>
-        <article class="card-item" id="lab4">
-          <h3>Lab 4: Navigation</h3>
+        <article class="card lab reveal" id="lab4">
+          <div class="lab-head"><span class="badge">Lab 4</span><h3>Navigation</h3></div>
           <p>Implemented multi-screen navigation using NavHost and bottom bar.</p>
-          <p><em>Reflection:</em> Learned how to pass route arguments cleanly between screens. I used the same pattern for the <code>Detail/{itemId}</code> route in the app.</p>
-          <div class="shots">
-<figure><img class="shot" src="Lab4-1.jpg" alt="Lab 4, screenshot 1: bottom navigation bar" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Lab 4, screenshot 1: bottom navigation bar</figcaption></figure>
-<figure><img class="shot" src="Lab4-2.jpg" alt="Lab 4, screenshot 2: screen opened with a route argument" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Lab 4, screenshot 2: screen opened with a route argument</figcaption></figure>
-</div>
+          <blockquote><strong>Reflection</strong>Learned how to pass route arguments cleanly between screens. I used the same pattern for the <code>Detail/{itemId}</code> route in the app.</blockquote>
+          <div class="lab-shots">
+<figure class="lab-shot"><img class="shot" src="Lab4-1.jpg" alt="Lab 4, screenshot 1: bottom navigation bar" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Lab 4, screenshot 1: bottom navigation bar</figcaption></figure>
+<figure class="lab-shot"><img class="shot" src="Lab4-2.jpg" alt="Lab 4, screenshot 2: screen opened with a route argument" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Lab 4, screenshot 2: screen opened with a route argument</figcaption></figure>
+          </div>
           <div class="video-wrap">
             <iframe src="https://www.youtube.com/embed/EeK9KErvzOU" title="Lab 4: Navigation" allowfullscreen></iframe>
           </div>
         </article>
-        <article class="card-item" id="lab5">
-          <h3>Lab 5: Room Database</h3>
+        <article class="card lab reveal" id="lab5">
+          <div class="lab-head"><span class="badge">Lab 5</span><h3>Room Database</h3></div>
           <p>Persisted user records locally using Room, DAO, and Repository.</p>
-          <p><em>Reflection:</em> Understood how Flow and StateFlow keep the UI synced with local data. This is the same structure my Project 2 History screen uses.</p>
-          <div class="shots">
-<figure><img class="shot" src="Lab5-1.jpg" alt="Lab 5, screenshot 1: records saved in Room" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Lab 5, screenshot 1: records saved in Room</figcaption></figure>
-<figure><img class="shot" src="Lab5-2.jpg" alt="Lab 5, screenshot 2: list updating from the database" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Lab 5, screenshot 2: list updating from the database</figcaption></figure>
-<figure><img class="shot" src="Lab5-3.jpg" alt="Lab 5, screenshot 2: list updating from the database" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Lab 5, screenshot 2: list updating from the database</figcaption></figure>
+          <blockquote><strong>Reflection</strong>Understood how Flow and StateFlow keep the UI synced with local data. This is the same structure my Project 2 History screen uses.</blockquote>
+          <div class="lab-shots">
+<figure class="lab-shot"><img class="shot" src="Lab5-1.jpg" alt="Lab 5, screenshot 1: records saved in Room" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Lab 5, screenshot 1: records saved in Room</figcaption></figure>
+<figure class="lab-shot"><img class="shot" src="Lab5-2.jpg" alt="Lab 5, screenshot 2: list updating from the database" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Lab 5, screenshot 2: list updating from the database</figcaption></figure>
 
           </div>
           <div class="video-wrap">
@@ -215,125 +335,209 @@
       </div>
     </section>
 
-    <section id="project1">
-      <h2>3. Project 1: EarthlyGo (Core App)</h2>
-      <p><strong>Problem statement:</strong> People want to recycle more consistently but lack a simple way to record what they recycle and see their progress.</p>
-      <p><strong>What I built:</strong> Lab 4 navigation plus five working screens (Home, Recycle, Progress, History, Detail), with app state shared through a ViewModel.</p>
-      <p><strong>Lessons learned:</strong> Keeping state in one ViewModel prevents screens from showing different data, and it made it easy to add new screens later.</p>
-      <div class="shots">
-<figure><img class="shot" src="p1-1.jpg" alt="Home" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Home</figcaption></figure>
-<figure><img class="shot" src="p1-2.jpg" alt="Recycle" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Recycle</figcaption></figure>
-<figure><img class="shot" src="p1-3.jpg" alt="Progress" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Progress</figcaption></figure>
-<figure><img class="shot" src="p1-4.jpg" alt="History" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>History</figcaption></figure>
-<figure><img class="shot" src="p1-5.jpg" alt="Detail" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Detail</figcaption></figure>
-</div>
-      <div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/j-pOfmn_G5Y" title="Project 1 VSR" allowfullscreen></iframe>
+    <section class="block" id="project1">
+      <div class="sec-head reveal">
+        <span class="eyebrow">03 · Project 1</span>
+        <h2>EarthlyGo: Core App</h2>
+        <p>Five screens, navigation and a shared ViewModel.</p>
       </div>
-      <div>
-        <a class="btn" href="https://github.com/a210906-cmd/A210906_ASYIQIN_DR.NORIZAL_PROJECT1" target="_blank" rel="noopener">Project 1 GitHub Repo</a>
-      </div>
-    </section>
-
-    <section id="project2">
-      <h2>4. Project 2: EarthlyGo (Connected App)</h2>
-      <p><strong>Problem statement:</strong> Recycling logs kept only on one phone are isolated: users cannot see what they have learned about each material, where they shared from, or what others in the community are doing.</p>
-      <p><strong>What I built:</strong> I extended Project 1 to seven screens and added the four required pillars. Each one is described below.</p>
-
-      <h3>The four technical pillars</h3>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Pillar</th><th>What I used</th><th>Where it appears in the app</th></tr></thead>
-          <tbody>
-            <tr><td>Local persistence</td><td>Room (<code>RecycleItem</code>, <code>RecycleDao</code>, <code>RecycleDatabase</code>) with a Repository and ViewModel</td><td>Recycle form saves items on the device; History and Progress read them back and still work offline.</td></tr>
-            <tr><td>Cloud integration</td><td>Firebase Firestore, collection <code>community_items</code>, real-time snapshot listener</td><td>Share sends an item to the cloud; the Community screen updates live for every user.</td></tr>
-            <tr><td>Data from the internet</td><td>Wikipedia REST API (page summary), parsed from JSON</td><td>The Material Guide on the Detail screen loads live text for the item's material, with an offline fallback tip.</td></tr>
-            <tr><td>Sensor</td><td>GPS through the Fused Location Provider, then Geocoder to get a place name</td><td>The Share Location screen detects where the user is when sharing, after a runtime permission request.</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>Seven screens</h3>
-      <p>Home, Recycle, Progress, History, Detail, Share Location and Community.</p>
-      <div class="shots">
-<figure><img class="shot" src="p2-1.jpg" alt="Home" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Home</figcaption></figure>
-<figure><img class="shot" src="p2-2.jpg" alt="Recycle" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Recycle</figcaption></figure>
-<figure><img class="shot" src="p2-3.jpg" alt="Progress" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Progress</figcaption></figure>
-<figure><img class="shot" src="p2-4.jpg" alt="History" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>History</figcaption></figure>
-<figure><img class="shot" src="p2-5.jpg" alt="Detail (live Wikipedia guide)" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Detail (live Wikipedia guide)</figcaption></figure>
-<figure><img class="shot" src="p2-6.jpg" alt="Share Location (GPS)" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Share Location (GPS)</figcaption></figure>
-<figure><img class="shot" src="p2-7.jpg" alt="Community (Firestore)" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"><figcaption>Community (Firestore)</figcaption></figure>
-</div>
-
-      <h3>How data flows</h3>
-      <p>Personal records stay in Room on the phone. When the user chooses Share, a copy of the item and the detected location is written to Firestore, which holds the shared community data. The two stores are separate on purpose, so private history stays private.</p>
-
-      <h3>Lessons learned</h3>
-      <p>Deciding which data belongs on the device and which in the cloud shaped the whole design. I also learned to handle failure paths: a denied location permission or missing internet shows a fallback instead of crashing the app.</p>
-
-      <div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/VIDEO_ID_PROJECT2" title="Project 2 VSR" allowfullscreen></iframe>
-      </div>
-      <div>
-        <a class="btn" href="https://github.com/a210906-cmd/A210906_ASYIQIN_DR.NORIZAL_PROJECT2" target="_blank" rel="noopener">Project 2 GitHub Repo</a>
+      <div class="project">
+        <div class="trio reveal">
+          <div class="card"><h3>Problem statement</h3><p>People want to recycle more consistently but lack a simple way to record what they recycle and see their progress.</p></div>
+          <div class="card"><h3>What I built</h3><p>Lab 4 navigation plus five working screens (Home, Recycle, Progress, History, Detail), with app state shared through a ViewModel.</p></div>
+          <div class="card"><h3>Lessons learned</h3><p>Keeping state in one ViewModel prevents screens from showing different data, and it made it easy to add new screens later.</p></div>
+        </div>
+        <div class="gallery reveal" aria-label="Project 1 screens">
+<figure class="phone"><div class="frame"><img class="shot" src="p1-1.jpg" alt="Home" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"></div><figcaption>Home</figcaption></figure>
+<figure class="phone"><div class="frame"><img class="shot" src="p1-2.jpg" alt="Recycle" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"></div><figcaption>Recycle</figcaption></figure>
+<figure class="phone"><div class="frame"><img class="shot" src="p1-3.jpg" alt="Progress" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"></div><figcaption>Progress</figcaption></figure>
+<figure class="phone"><div class="frame"><img class="shot" src="p1-4.jpg" alt="History" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"></div><figcaption>History</figcaption></figure>
+<figure class="phone"><div class="frame"><img class="shot" src="p1-5.jpg" alt="Detail" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"></div><figcaption>Detail</figcaption></figure>
+        </div>
+        <div class="video-wrap reveal">
+          <iframe src="https://www.youtube.com/embed/j-pOfmn_G5Y" title="Project 1 VSR" allowfullscreen></iframe>
+        </div>
+        <div class="repo-row">
+          <a class="btn dark" href="https://github.com/a210906-cmd/A210906_ASYIQIN_DR.NORIZAL_PROJECT1" target="_blank" rel="noopener">Project 1 GitHub Repo</a>
+        </div>
       </div>
     </section>
 
-    <section id="reflection">
-      <h2>5. Reflection &amp; Learning Journey</h2>
-      <h3>Growth from Lab 1 to Project 2</h3>
-      <p>I started with static layouts in Lab 1, then learned to react to input with state (Lab 2), style with Material 3 (Lab 3), move between screens (Lab 4) and store data with Room (Lab 5). In Project 1 these skills came together in a five-screen app with a shared ViewModel. In Project 2 I connected that app to the outside world: live internet data, a hardware sensor and a cloud database.</p>
-      <h3>Challenges</h3>
-      <p>My biggest early challenge was ViewModel scope and import errors, which taught me how data should flow from the database through the Repository and ViewModel to the screen. I first prototyped a barcode-scanning flow with Open Food Facts, then changed direction to GPS and the Wikipedia API for the final version. The hardest design question was why the app needs both a typed recycling centre and a detected GPS location. I settled on this: the typed centre is the personal record saved in Room, and the GPS location describes where the user is when sharing with the community.</p>
-      <p>Working with the sensor also showed me that real devices behave differently from the ideal case. Permission can be denied, location can be off and the geocoder can return nothing, so each step needs a fallback.</p>
-      <h3>SDG impact</h3>
-      <p>EarthlyGo supports SDG 12, in particular the aim of reducing waste through recycling. It makes each recycling action visible by logging the material, weight and place, shows the user's progress against a goal, teaches them about the material through live information, and lets them share activity with a community so that small daily actions encourage others.</p>
-    </section>
+    <section class="block" id="project2">
+      <div class="sec-head reveal">
+        <span class="eyebrow">04 · Project 2</span>
+        <h2>EarthlyGo: Connected App</h2>
+        <p>Seven screens, with a local database, a cloud database, live web data and a hardware sensor.</p>
+      </div>
+      <div class="project">
+        <div class="trio reveal">
+          <div class="card"><h3>Problem statement</h3><p>Recycling logs kept only on one phone are isolated: users cannot see what they have learned about each material, where they shared from, or what others in the community are doing.</p></div>
+          <div class="card"><h3>What I built</h3><p>I extended Project 1 to seven screens and added the four required pillars. Each one is described below.</p></div>
+          <div class="card"><h3>Lessons learned</h3><p>Deciding which data belongs on the device and which in the cloud shaped the whole design. I also learned to handle failure paths: a denied location permission or missing internet shows a fallback instead of crashing the app.</p></div>
+        </div>
 
-    <section id="skills">
-      <h2>6. Skills &amp; Tech Stack</h2>
-      <div class="tags">
-        <span class="tag">Kotlin</span>
-        <span class="tag">Jetpack Compose</span>
-        <span class="tag">Material 3</span>
-        <span class="tag">Navigation Compose</span>
-        <span class="tag">MVVM, ViewModel &amp; StateFlow</span>
-        <span class="tag">Coroutines &amp; Flow</span>
-        <span class="tag">Room Database</span>
-        <span class="tag">Firebase Firestore</span>
-        <span class="tag">REST API &amp; JSON</span>
-        <span class="tag">Fused Location Provider (GPS)</span>
-        <span class="tag">Geocoder</span>
-        <span class="tag">Android runtime permissions</span>
-        <span class="tag">Git &amp; GitHub</span>
+        <h3 class="reveal">The four technical pillars</h3>
+        <div class="pillars">
+          <article class="card pillar reveal"><span class="n">1</span><span class="tag">Local persistence</span><h3>Room database</h3>
+            <p><b>What I used:</b> Room (<code>RecycleItem</code>, <code>RecycleDao</code>, <code>RecycleDatabase</code>) with a Repository and ViewModel.</p>
+            <p><b>In the app:</b> Recycle form saves items on the device; History and Progress read them back and still work offline.</p></article>
+          <article class="card pillar reveal"><span class="n">2</span><span class="tag">Cloud integration</span><h3>Firebase Firestore</h3>
+            <p><b>What I used:</b> Firebase Firestore, collection <code>community_items</code>, real-time snapshot listener.</p>
+            <p><b>In the app:</b> Share sends an item to the cloud; the Community screen updates live for every user.</p></article>
+          <article class="card pillar reveal"><span class="n">3</span><span class="tag">Data from the internet</span><h3>Wikipedia REST API</h3>
+            <p><b>What I used:</b> Wikipedia REST API (page summary), parsed from JSON.</p>
+            <p><b>In the app:</b> The Material Guide on the Detail screen loads live text for the item's material, with an offline fallback tip.</p></article>
+          <article class="card pillar reveal"><span class="n">4</span><span class="tag">Sensor</span><h3>GPS location</h3>
+            <p><b>What I used:</b> GPS through the Fused Location Provider, then Geocoder to get a place name.</p>
+            <p><b>In the app:</b> The Share Location screen detects where the user is when sharing, after a runtime permission request.</p></article>
+        </div>
+
+        <h3 class="reveal">How data flows</h3>
+        <div class="flow reveal">
+          <div class="node"><small>On the phone</small><h4>Room</h4><p>Personal records stay in Room on the phone.</p></div>
+          <div class="arrow"><div><span>&rarr;</span>User taps Share</div></div>
+          <div class="node cloud"><small>In the cloud</small><h4>Firestore</h4><p>A copy of the item and the detected location is written to the shared community data.</p></div>
+        </div>
+        <p class="reveal">The two stores are separate on purpose, so private history stays private.</p>
+
+        <h3 class="reveal">Seven screens</h3>
+        <p class="reveal" style="margin-top:-.4rem">Home, Recycle, Progress, History, Detail, Share Location and Community. Scroll sideways and click a screen to enlarge it.</p>
+        <div class="gallery reveal" aria-label="Project 2 screens">
+<figure class="phone"><div class="frame"><img class="shot" src="p2-1.jpg" alt="Home" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"></div><figcaption>Home</figcaption></figure>
+<figure class="phone"><div class="frame"><img class="shot" src="p2-2.jpg" alt="Recycle" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"></div><figcaption>Recycle</figcaption></figure>
+<figure class="phone"><div class="frame"><img class="shot" src="p2-3.jpg" alt="Progress" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"></div><figcaption>Progress</figcaption></figure>
+<figure class="phone"><div class="frame"><img class="shot" src="p2-4.jpg" alt="History" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"></div><figcaption>History</figcaption></figure>
+<figure class="phone"><div class="frame"><img class="shot" src="p2-5.jpg" alt="Detail (live Wikipedia guide)" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"></div><figcaption>Detail (live Wikipedia guide)</figcaption></figure>
+<figure class="phone"><div class="frame"><img class="shot" src="p2-6.jpg" alt="Share Location (GPS)" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"></div><figcaption>Share Location (GPS)</figcaption></figure>
+<figure class="phone"><div class="frame"><img class="shot" src="p2-7.jpg" alt="Community (Firestore)" loading="lazy" onerror="this.parentElement.classList.add('missing');this.remove()"></div><figcaption>Community (Firestore)</figcaption></figure>
+        </div>
+
+        <div class="video-wrap reveal">
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID_PROJECT2" title="Project 2 VSR" allowfullscreen></iframe>
+        </div>
+        <div class="repo-row">
+          <a class="btn dark" href="https://github.com/a210906-cmd/A210906_ASYIQIN_DR.NORIZAL_PROJECT2" target="_blank" rel="noopener">Project 2 GitHub Repo</a>
+        </div>
       </div>
     </section>
 
-    <section id="resources">
-      <h2>7. Resources &amp; References</h2>
-      <ul>
+    <section class="block" id="reflection">
+      <div class="sec-head reveal">
+        <span class="eyebrow">05 · Looking back</span>
+        <h2>Reflection &amp; Learning Journey</h2>
+      </div>
+      <div class="reflect">
+        <div class="card reveal">
+          <h3>Growth from Lab 1 to Project 2</h3>
+          <p>I started with static layouts in Lab 1, then learned to react to input with state (Lab 2), style with Material 3 (Lab 3), move between screens (Lab 4) and store data with Room (Lab 5). In Project 1 these skills came together in a five-screen app with a shared ViewModel. In Project 2 I connected that app to the outside world: live internet data, a hardware sensor and a cloud database.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Challenges</h3>
+          <p>My biggest early challenge was ViewModel scope and import errors, which taught me how data should flow from the database through the Repository and ViewModel to the screen. I first prototyped a barcode-scanning flow with Open Food Facts, then changed direction to GPS and the Wikipedia API for the final version. The hardest design question was why the app needs both a typed recycling centre and a detected GPS location. I settled on this: the typed centre is the personal record saved in Room, and the GPS location describes where the user is when sharing with the community.</p>
+          <p>Working with the sensor also showed me that real devices behave differently from the ideal case. Permission can be denied, location can be off and the geocoder can return nothing, so each step needs a fallback.</p>
+        </div>
+        <div class="card reveal">
+          <h3>SDG impact</h3>
+          <p>EarthlyGo supports SDG 12, in particular the aim of reducing waste through recycling. It makes each recycling action visible by logging the material, weight and place, shows the user's progress against a goal, teaches them about the material through live information, and lets them share activity with a community so that small daily actions encourage others.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="skills">
+      <div class="sec-head reveal">
+        <span class="eyebrow">06 · Toolbox</span>
+        <h2>Skills &amp; Tech Stack</h2>
+      </div>
+      <div class="skill-groups">
+        <div class="card reveal"><h3>UI</h3><div class="tags"><span class="tag-chip">Kotlin</span><span class="tag-chip">Jetpack Compose</span><span class="tag-chip">Material 3</span><span class="tag-chip">Navigation Compose</span></div></div>
+        <div class="card reveal"><h3>Architecture &amp; data</h3><div class="tags"><span class="tag-chip">MVVM, ViewModel &amp; StateFlow</span><span class="tag-chip">Coroutines &amp; Flow</span><span class="tag-chip">Room Database</span><span class="tag-chip">Firebase Firestore</span><span class="tag-chip">REST API &amp; JSON</span></div></div>
+        <div class="card reveal"><h3>Device</h3><div class="tags"><span class="tag-chip">Fused Location Provider (GPS)</span><span class="tag-chip">Geocoder</span><span class="tag-chip">Android runtime permissions</span></div></div>
+        <div class="card reveal"><h3>Tools</h3><div class="tags"><span class="tag-chip">Git &amp; GitHub</span></div></div>
+      </div>
+    </section>
+
+    <section class="block" id="resources">
+      <div class="sec-head reveal">
+        <span class="eyebrow">07 · References</span>
+        <h2>Resources &amp; References</h2>
+      </div>
+      <ul class="res-list reveal">
         <li><a href="https://en.wikipedia.org/api/rest_v1/" target="_blank" rel="noopener">Wikipedia REST API</a>: free public API used for the Material Guide.</li>
         <li><a href="https://developers.google.com/location-context/fused-location-provider" target="_blank" rel="noopener">Fused Location Provider</a>: GPS location for the Share Location screen.</li>
         <li><a href="https://developer.android.com/reference/android/location/Geocoder" target="_blank" rel="noopener">Android Geocoder</a>: converts coordinates into a place name.</li>
         <li><a href="https://developer.android.com/training/data-storage/room" target="_blank" rel="noopener">Room persistence library</a>: local database.</li>
         <li><a href="https://firebase.google.com/docs/firestore" target="_blank" rel="noopener">Cloud Firestore documentation</a>: Community Board data.</li>
         <li><a href="https://developer.android.com/compose" target="_blank" rel="noopener">Jetpack Compose documentation</a>: UI, Material 3 and navigation.</li>
-        <li><strong>AI assistance acknowledgement:</strong> I used AI assistance to help debug Kotlin and ViewModel errors, to help me understand how my code works for the live Q&amp;A, and to help structure this e-Portfolio page.</li>
+        <li class="ack"><strong>AI assistance acknowledgement:</strong> I used AI assistance to help debug Kotlin and ViewModel errors, to help me understand how my code works for the live Q&amp;A, and to help structure this e-Portfolio page.</li>
       </ul>
     </section>
 
-    <section id="links">
-      <h2>8. Project GitHub Links</h2>
-      <ul>
-        <li><a href="https://github.com/a210906-cmd/A210906_ASYIQIN_DR.NORIZAL_PROJECT1" target="_blank" rel="noopener">Project 1 GitHub repository (EarthlyGo core app)</a></li>
-        <li><a href="https://github.com/a210906-cmd/A210906_ASYIQIN_DR.NORIZAL_PROJECT2" target="_blank" rel="noopener">Project 2 GitHub repository (EarthlyGo connected app)</a></li>
-      </ul>
+    <section class="block" id="links">
+      <div class="sec-head reveal">
+        <span class="eyebrow">08 · Source code</span>
+        <h2>Project GitHub Links</h2>
+      </div>
+      <div class="link-cards">
+        <a class="card link-card reveal" href="https://github.com/a210906-cmd/A210906_ASYIQIN_DR.NORIZAL_PROJECT1" target="_blank" rel="noopener"><small>Project 1</small><h3>EarthlyGo core app</h3><span>Open repository &rarr;</span></a>
+        <a class="card link-card reveal" href="https://github.com/a210906-cmd/A210906_ASYIQIN_DR.NORIZAL_PROJECT2" target="_blank" rel="noopener"><small>Project 2</small><h3>EarthlyGo connected app</h3><span>Open repository &rarr;</span></a>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>© 2026 Nur Asyiqin Binti Amiroi (A210906) · TTTM2213 Mobile Application Programming e-Portfolio</p>
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7 6 4 10 4 14a8 8 0 0 0 16 0c0-4-3-8-8-12z" fill="currentColor"/><path d="M12 7v13M12 13l-3-3M12 16l3-3" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg></span><span class="name">EarthlyGo</span></a>
+      <span>© 2026 Nur Asyiqin Binti Amiroi (A210906) · TTTM2213 Mobile Application Programming e-Portfolio</span>
+      <a href="#top">Back to top</a>
+    </div>
   </footer>
 
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button type="button" id="lb-close" aria-label="Close preview">&times;</button>
+    <img id="lb-img" src="" alt="" />
+    <p id="lb-cap"></p>
+  </div>
+
+  <script>
+    (function () {
+      // Reveal on scroll
+      var items = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { threshold: 0.08 });
+        items.forEach(function (el) { io.observe(el); });
+      } else {
+        items.forEach(function (el) { el.classList.add('in'); });
+      }
+
+      // Active nav link
+      var links = document.querySelectorAll('.links a');
+      var map = {};
+      links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+      if ('IntersectionObserver' in window) {
+        var so = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting && map[e.target.id]) {
+              links.forEach(function (a) { a.classList.remove('active'); });
+              map[e.target.id].classList.add('active');
+            }
+          });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) so.observe(s); });
+      }
+
+      // Lightbox
+      var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap'), lbClose = document.getElementById('lb-close');
+      function openLb(img) { lbImg.src = img.src; lbImg.alt = img.alt; lbCap.textContent = img.alt; lb.classList.add('open'); lbClose.focus(); }
+      function closeLb() { lb.classList.remove('open'); lbImg.src = ''; }
+      document.addEventListener('click', function (e) {
+        var t = e.target;
+        if (t.classList && t.classList.contains('shot') && !t.closest('.hero-phone')) openLb(t);
+        else if (t === lb || t === lbClose) closeLb();
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+    })();
+  </script>
 </body>
 </html>
